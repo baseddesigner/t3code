@@ -1,0 +1,50 @@
+# T3 Arcnet
+
+A theme for [T3 Code](https://github.com/pingdotgg/t3code) that keeps the stock look and reworks the sidebar: pinned threads become tiles, and thread status is shown with small dot animations instead of words.
+
+One file, no fork. Built only on T3 Code's theme system.
+
+<img src="media/sidebar.png" alt="Sidebar with three pinned tiles and a finished thread" width="385">
+
+## What changes
+
+- **Pinned tiles.** Pinned threads sit in a three-column grid of project-icon tiles. With one or two pins, the tiles widen to fill the row.
+- **Pin order.** A new pin goes at the end of the grid, so the tiles you already have stay where they are.
+- **Working.** A blue dot field replaces the spinner and the "Working" label. On a pinned tile, a 3x3 dot grid replaces the project icon while the thread works.
+- **Waiting.** When a thread is waiting on another thread or on background work, an orbiting 3x3 ring replaces the "Waiting" label. The timer stays.
+- **Threads with no project.** Their icon is a dot "T": grey when idle, blue dots while working, solid green when done.
+- **Smaller fixes:**
+  - A row shows only the current provider's icon, not the providers it handed off from.
+  - The Snooze, Settle and Wake buttons have a visible surface and no tooltips.
+  - Usage rows are tinted instead of showing a bar.
+  - The composer's stop button uses the text color instead of red.
+  - The usage tooltip's reset line is shorter.
+
+Dark and light mode both use the stock T3 Code colors.
+
+## Animations
+
+These are the exact SVGs the theme uses, colored for preview.
+
+| Working | Pinned, working | Waiting | No project: idle | No project: done |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="media/working.svg" alt="Blue dot field" height="60"> | <img src="media/pinned-working.svg" alt="3x3 blue dot grid" height="60"> | <img src="media/waiting.svg" alt="Orbiting 3x3 ring" height="60"> | <img src="media/no-project-idle.svg" alt="Grey dot T" height="60"> | <img src="media/no-project-done.svg" alt="Green dot T" height="60"> |
+
+## Install
+
+1. Download [`t3-arcnet.json`](https://raw.githubusercontent.com/baseddesigner/t3code/main/t3-arcnet.json).
+2. In T3 Code, open **Settings → Appearance**, choose **Create theme**, and import the file.
+3. Pick **T3 Arcnet**.
+
+To publish it from a T3 Code server to every client connected to it, save the file as `~/.t3/userdata/themes/t3-arcnet.json` on the server and run `t3 theme set t3-arcnet`.
+
+## Notes
+
+- Tested on T3 Code Nightly `0.1.12-nightly.20261123.5151`.
+- T3 Code doesn't offer stable hooks for the sidebar details this theme changes, so it relies on the app's internal attributes. An update can break a piece of it. If something looks off, open an issue.
+- T3 Code still keeps pins in its own order underneath. Dragging a tile to reorder it may land it in the mirrored spot. The reversed order covers up to 30 pins.
+- Unofficial. Not affiliated with T3 Code or Ping Labs.
+
+## License
+
+MIT
