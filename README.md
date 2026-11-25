@@ -11,6 +11,7 @@ One file, no fork. Built only on T3 Code's theme system.
 - **Pinned tiles.** Pinned threads sit in a three-column grid of project-icon tiles. With one or two pins, the tiles widen to fill the row.
 - **Pin order.** A new pin goes at the end of the grid, so the tiles you already have stay where they are.
 - **Working.** A blue dot field replaces the spinner and the "Working" label. On a pinned tile, a 3x3 dot grid replaces the project icon while the thread works.
+- **Done.** A pinned tile gets a small green dot in its corner when its thread is done.
 - **Waiting.** When a thread is waiting on another thread or on background work, an orbiting 3x3 ring replaces the "Waiting" label. The timer stays.
 - **Threads with no project.** Their icon is a dot "T": grey when idle, blue dots while working, solid green when done.
 - **Smaller fixes:**
