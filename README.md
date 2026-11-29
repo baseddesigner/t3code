@@ -20,6 +20,7 @@ One file, no fork. Built only on T3 Code's theme system.
   - Usage rows are tinted instead of showing a bar.
   - The composer's stop button uses the text color instead of red.
   - The usage tooltip's reset line is shorter.
+  - MCP sign-in notices in a chat are grey, and a run of them folds into one line ("5 MCP servers need a sign-in"). Hover it to list them with their Sign in buttons.
 
 Dark and light mode both use the stock T3 Code colors.
 
@@ -41,7 +42,7 @@ To publish it from a T3 Code server to every client connected to it, save the fi
 
 ## Notes
 
-- Tested on T3 Code Nightly `0.1.14-nightly.20261127.5359`.
+- Tested on T3 Code Nightly `0.1.14-nightly.20261129.5438`.
 - T3 Code doesn't offer stable hooks for the sidebar details this theme changes, so it relies on the app's internal attributes. An update can break a piece of it. If something looks off, open an issue.
 - T3 Code still keeps pins in its own order underneath. Dragging a tile to reorder it may land it in the mirrored spot. The reversed order covers up to 30 pins.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
