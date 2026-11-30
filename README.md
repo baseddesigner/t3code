@@ -21,7 +21,7 @@ One file, no fork. Built only on T3 Code's theme system.
   - Usage rows are tinted instead of showing a bar.
   - The composer's stop button uses the text color instead of red.
   - The usage tooltip's reset line is shorter.
-  - MCP sign-in notices in a chat are grey, and a run of them folds into one line ("5 MCP servers need a sign-in"). Hover it to list them with their Sign in buttons.
+  - "MCP server needs a sign-in" notices are hidden from chats. Sign in from `/mcp` or claude.ai instead.
 
 Dark and light mode both use the stock T3 Code colors.
 
