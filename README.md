@@ -12,6 +12,7 @@ One file, no fork. Built only on T3 Code's theme system.
 - **Pin order.** A new pin goes at the end of the grid, so the tiles you already have stay where they are.
 - **Working.** A blue dot field replaces the spinner and the "Working" label. On a pinned tile, a 3x3 dot grid replaces the project icon while the thread works.
 - **Done.** A pinned tile gets a small green dot in its corner when its thread is done.
+- **Blocked on you.** A pinned tile whose thread is waiting for an approval gets an amber dot with a pulsing ring in its corner. A thread waiting on an answer to a question gets the same in indigo.
 - **Terminal running.** A pinned tile whose thread isn't working but still has a terminal process running gets a pulsing grey dot in the same corner. The green done dot takes priority.
 - **Waiting.** When a thread is waiting on another thread or on background work, an orbiting 3x3 ring replaces the "Waiting" label. The timer stays.
 - **Threads with no project.** Their icon is a dot "T": grey when idle, blue dots while working, solid green when done.
@@ -43,7 +44,7 @@ To publish it from a T3 Code server to every client connected to it, save the fi
 
 ## Notes
 
-- Tested on T3 Code Nightly `0.1.14-nightly.20261130.5479`.
+- Tested on T3 Code Nightly `0.1.14-nightly.20261201.5564`.
 - T3 Code doesn't offer stable hooks for the sidebar details this theme changes, so it relies on the app's internal attributes. An update can break a piece of it. If something looks off, open an issue.
 - T3 Code still keeps pins in its own order underneath. Dragging a tile to reorder it may land it in the mirrored spot. The reversed order covers up to 30 pins.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
