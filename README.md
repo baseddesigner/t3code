@@ -20,6 +20,7 @@ One file, no fork. Built only on T3 Code's theme system.
 - **Threads with no project.** Their icon is a dot "T": grey when idle, blue dots while working, solid green when done. On a pinned tile it stays a grey dot "T" while working, since the corner dot already shows the work.
 - **Smaller fixes:**
   - A row shows only the current provider's icon, not the providers it handed off from.
+  - A provider icon takes its account's color instead of showing the initials badge. Accounts without a color keep the badge.
   - The Snooze, Settle and Wake buttons have a visible surface and no tooltips.
   - Usage rows are tinted instead of showing a bar.
   - The composer's stop button uses the text color instead of red.
