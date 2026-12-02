@@ -9,7 +9,7 @@ One file, no fork. Built only on T3 Code's theme system.
 ## What changes
 
 - **Pinned tiles.** Pinned threads sit in a three-column grid of project-icon tiles. With one or two pins, the tiles widen to fill the row.
-- **Tile labels.** With three or more pins, each tile shows the first three letters of its thread's title as a faint tag in the bottom-left corner.
+- **Tile labels.** With three or more pins, each tile has its project icon in the top-left corner and its thread's title as a tiny, faint tag along the bottom, cut to the tile's width.
 - **Pin order.** A new pin goes at the end of the grid, so the tiles you already have stay where they are.
 - **Working.** A blue dot field replaces the spinner and the "Working" label. On a pinned tile, a 3x3 dot grid replaces the project icon while the thread works.
 - **Done.** A pinned tile gets a small green dot in its corner when its thread is done.
