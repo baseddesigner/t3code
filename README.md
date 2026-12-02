@@ -17,7 +17,7 @@ One file, no fork. Built only on T3 Code's theme system.
 - **Blocked on you.** A pinned tile whose thread is waiting for an approval gets an amber dot with a pulsing ring in its corner. A thread waiting on an answer to a question gets the same in indigo.
 - **Terminal running.** A pinned tile whose thread isn't working but still has a terminal process running gets a pulsing grey dot in the same corner. The green done dot takes priority.
 - **Waiting.** When a thread is waiting on another thread or on background work, an orbiting 3x3 ring replaces the "Waiting" label. The timer stays. On a pinned tile, a grey dot fades in and out in the corner, like the blue working dot.
-- **Threads with no project.** Their icon is a dot "T": grey when idle, blue dots while working, solid green when done.
+- **Threads with no project.** Their icon is a dot "T": grey when idle, blue dots while working, solid green when done. On a pinned tile it stays a grey dot "T" while working, since the corner dot already shows the work.
 - **Smaller fixes:**
   - A row shows only the current provider's icon, not the providers it handed off from.
   - The Snooze, Settle and Wake buttons have a visible surface and no tooltips.
