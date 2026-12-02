@@ -10,7 +10,8 @@ One file, no fork. Built only on T3 Code's theme system.
 
 - **Pinned tiles.** Pinned threads sit in a three-column grid of project-icon tiles. With one or two pins, the tiles widen to fill the row.
 - **Tile labels.** With three or more pins, each tile has its project icon in the top-left corner, its thread's title as a tiny, faint tag along the bottom, cut to the tile's width, and the thread's current provider (Claude, Codex, Antigravity…) as a small greyscale icon in the bottom-right corner.
-- **Pin order.** A new pin goes at the end of the grid, so the tiles you already have stay where they are.
+- **Pin order.** The grid follows T3 Code's own pin order, so a new pin goes first.
+- **Reordering.** While you drag a thread, the pinned tiles unfold into compact rows, and the app's own animation shows where it will land. They fold back into the grid when you drop it.
 - **Working.** A blue dot field replaces the spinner and the "Working" label. On a pinned tile, a blue dot in the corner fades in and out while the thread works.
 - **Done.** A pinned tile gets a small green dot in its corner when its thread is done.
 - **Blocked on you.** A pinned tile whose thread is waiting for an approval gets an amber dot with a pulsing ring in its corner. A thread waiting on an answer to a question gets the same in indigo.
@@ -47,7 +48,6 @@ To publish it from a T3 Code server to every client connected to it, save the fi
 
 - Tested on T3 Code Nightly `0.1.14-nightly.20261201.5564`.
 - T3 Code doesn't offer stable hooks for the sidebar details this theme changes, so it relies on the app's internal attributes. An update can break a piece of it. If something looks off, open an issue.
-- T3 Code still keeps pins in its own order underneath. Dragging a tile to reorder it may land it in the mirrored spot. The reversed order covers up to 30 pins.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
 
 ## License
