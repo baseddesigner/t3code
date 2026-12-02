@@ -9,7 +9,7 @@ One file, no fork. Built only on T3 Code's theme system.
 ## What changes
 
 - **Pinned tiles.** Pinned threads sit in a three-column grid of project-icon tiles. With one or two pins, the tiles widen to fill the row.
-- **Tile labels.** With three or more pins, each tile has its project icon in the top-left corner, its thread's title as a tiny, faint tag along the bottom, cut to the tile's width, and the thread's current provider (Claude, Codex, Antigravity…) as a small greyscale icon in the bottom-right corner.
+- **Tile labels.** With three or more pins, each tile has its project icon in the top-left corner, its thread's title as a tiny, faint tag along the bottom, cut to the tile's width, and the thread's current provider (Claude, Codex, Antigravity…) as a small greyscale icon in the bottom-right corner. On hover the icon takes its own color and the account badge (such as "LP") appears next to it.
 - **Pin order.** The grid follows T3 Code's own pin order, so a new pin goes first.
 - **Reordering.** While you drag a thread, the pinned tiles unfold into compact rows, and the app's own animation shows where it will land. They fold back into the grid when you drop it.
 - **Working.** A blue dot field replaces the spinner and the "Working" label. On a pinned tile, a blue dot in the corner fades in and out while the thread works.
