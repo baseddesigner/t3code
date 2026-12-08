@@ -127,6 +127,37 @@ def tiles(t):
             b.append(g(dx - 4, dy - 4, RING_PULSE, t["warning"]))
     return card(W, H, "".join(b), t)
 
+def groups(t):
+    """Pinned tiles, then a group heading and its threads as plain rows, the selected one grey."""
+    W, H, PAD = 300, 186, 22
+    TW, TH, GAP = 80, 50, 7
+    b = []
+    for i in range(3):
+        cx, cy = PAD + i * (TW + GAP), 18
+        b.append(f'<rect x="{cx}" y="{cy}" width="{TW}" height="{TH}" rx="9" fill="{t["tile"]}"/>')
+        b.append(folder(cx + 7, cy + 7, t["muted"], 14))
+        b.append(pixels(cx + 7, cy + TH - 10, [4 + i], t, block=3, rows=1, seed=20 + i))
+        b.append(provider(cx + TW - 16, cy + TH - 15, t["muted"], 11, .55))
+    hy = 18 + TH + 22
+    m = t["muted"]
+    b.append(f'<g transform="translate({PAD - 2} {hy - 6}) scale(.5)" fill="none" stroke="{m}" stroke-width="2.4" '
+             f'stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>')
+    b.append(f'<g transform="translate({PAD + 14} {hy - 6.5}) scale(.54)" fill="none" stroke="{m}" stroke-width="2.2" '
+             f'stroke-linecap="round" stroke-linejoin="round" opacity=".8"><path d="M21 12h-8"/><path d="M21 6H8"/>'
+             f'<path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/></g>')
+    b.append(pixels(PAD + 33, hy - 3, [4], t, block=3, rows=2, seed=30))
+    b.append(text(W - PAD - 4, hy + 4, "2", m, 11, 500, "end"))
+    lx, rx0, RH = PAD + 4, PAD + 16, 30
+    for j in range(2):
+        ry = hy + 14 + j * (RH + 4)
+        mid = ry + RH / 2
+        top = hy + 10 if j == 0 else ry - 4 - RH / 2
+        b.append(f'<path d="M{lx} {top}V{mid - 6}q0 6 6 6h4" fill="none" stroke="{t["border"]}" stroke-width="1.5" stroke-linecap="round"/>')
+        if j == 0:
+            b.append(f'<rect x="{rx0}" y="{ry}" width="{W - PAD - rx0}" height="{RH}" rx="8" fill="#7f7f7f" fill-opacity=".16"/>')
+        b.append(pixels(rx0 + 12, mid - 4, [5, 4] if j == 0 else [6], t, block=4, rows=2, seed=40 + j))
+    return card(W, H, "".join(b), t)
+
 out = os.path.join(repo, "media", "states")
 for name, t in THEMES.items():
     for key, state, seed in [("working", "folder:working", 1), ("waiting", "folder:waiting", 4),
@@ -134,4 +165,5 @@ for name, t in THEMES.items():
                              ("no-project-idle", "t_idle:", 13)]:
         open(f"{out}/{key}-{name}.svg", "w").write(row(t, state, seed))
     open(f"{out}/tiles-{name}.svg", "w").write(tiles(t))
+    open(f"{out}/groups-{name}.svg", "w").write(groups(t))
 print("ok")

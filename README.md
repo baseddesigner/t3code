@@ -28,6 +28,12 @@ One JSON file, no fork. Built only on T3 Code's theme system.
 - The provider icon uses its account's color instead of showing the initials badge. Accounts without a color keep the badge. Only the current provider's icon is shown, not earlier providers the thread handed off from.
 - Threads with no project get a dot "T" as their icon: grey when idle, the blue dot field while working, green when done.
 
+## Thread groups
+
+With T3 Code's **Thread groups** turned on in Labs, a group's heading is a small grey label, like the pinned header, and its threads are plain rows under it. A pinned thread in a group shows as a row under its group, not as a tile. T3 Code puts pinned groups right below the tiles.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="media/states/groups-dark.svg"><img src="media/states/groups-light.svg" width="300" alt="Three pinned tiles, then a group heading with a chevron, the group icon and a count of 2, and two thread rows under it; the open thread's row is grey. Text is pixelated."></picture>
+
 ## Notifications
 
 - Notifications sit at the top of the window, left of the panel buttons, and are only as wide as their content.
