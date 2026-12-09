@@ -36,6 +36,14 @@ A grouped row keeps only the current provider's icon on the right, like a thread
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="media/states/groups-dark.svg"><img src="media/states/groups-light.svg" width="300" alt="Three pinned tiles, then a group heading with a count of 3 and three thread rows under it: the open one, grey, with a green done dot by its title; one with a short blue dot field by its provider icon; one with a grey fading dot by its title. Text is pixelated."></picture>
 
+## Agent tasks
+
+An agent's task list looks the same in the chat and in Thread details: a list in an outlined box, with a filled circle and check for done, a ring with an arc for in progress, and a dashed circle for waiting. In Thread details the arc spins and the task in progress is brighter. The chat prints its list as plain text, so there the marks come from a tiny font built into the theme (`tools/task-dots-font.py`): the arc stays still and the mark colors don't follow light and dark mode.
+
+Thread details shows the list once **Agent tasks** is on in Settings → Appearance → Thread details. Claude threads only keep a task list when Claude Code runs with `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`, for example in the `env` block of its `settings.json`.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="media/states/tasks-dark.svg"><img src="media/states/tasks-light.svg" width="300" alt="An outlined box with three tasks: a filled circle with a check, a ring with a spinning arc, and a dashed circle. Text is pixelated."></picture>
+
 ## Notifications
 
 - Notifications sit at the top of the window, left of the panel buttons, and are only as wide as their content.

@@ -170,6 +170,26 @@ def groups(t):
             b.append(f'<g transform="translate({px - 6 - 25} {mid - 5})" fill="{t["info"]}" clip-path="url(#half)">{FIELD}</g>')
     return card(W, H, "".join(b), t)
 
+def tasks(t):
+    """The agent task list: filled check done, spinning arc running, dashed circle pending, in an outlined box."""
+    W, H, PAD, RH = 300, 132, 22, 28
+    m, b = t["muted"], []
+    bx, by, bw, bh = PAD, 18, W - 2 * PAD, 3 * RH + 12
+    b.append(f'<rect x="{bx}.5" y="{by}.5" width="{bw - 1}" height="{bh - 1}" rx="11" fill="none" stroke="{t["border"]}"/>')
+    rows = [("done", [5, 3, 5]), ("running", [5, 3, 5, 2, 4]), ("pending", [7, 3, 6])]
+    for j, (state, words) in enumerate(rows):
+        cy = by + 6 + j * RH + RH / 2
+        ix = bx + 14
+        g0 = f'<g transform="translate({ix} {cy - 7})" fill="none" stroke="{m}" stroke-width="1.4" stroke-linecap="round">'
+        if state == "done":
+            b.append(f'<g transform="translate({ix} {cy - 7})" fill="{m}" opacity=".6"><path fill-rule="evenodd" d="M7 .3a6.7 6.7 0 1 0 0 13.4a6.7 6.7 0 1 0 0-13.4ZM4.60 5.78L6.37 7.54L9.46 4.10L10.62 5.14L6.43 9.82L3.50 6.88Z"/></g>')
+        elif state == "running":
+            b.append(g0 + f'<circle cx="7" cy="7" r="6" opacity=".3"/><path d="M7 1a6 6 0 0 1 6 6" stroke="{t["fg"]}"><animateTransform attributeName="transform" type="rotate" from="0 7 7" to="360 7 7" dur="1s" repeatCount="indefinite"/></path></g>')
+        else:
+            b.append(g0 + '<circle cx="7" cy="7" r="6" stroke-dasharray="2.6 2.11" opacity=".7"/></g>')
+        b.append(pixels(ix + 24, cy - 4, words, t, block=4, rows=2, seed=60 + j))
+    return card(W, H, "".join(b), t)
+
 out = os.path.join(repo, "media", "states")
 for name, t in THEMES.items():
     for key, state, seed in [("working", "folder:working", 1), ("waiting", "folder:waiting", 4),
@@ -178,4 +198,5 @@ for name, t in THEMES.items():
         open(f"{out}/{key}-{name}.svg", "w").write(row(t, state, seed))
     open(f"{out}/tiles-{name}.svg", "w").write(tiles(t))
     open(f"{out}/groups-{name}.svg", "w").write(groups(t))
+    open(f"{out}/tasks-{name}.svg", "w").write(tasks(t))
 print("ok")
