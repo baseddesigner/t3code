@@ -89,7 +89,7 @@ To publish it from a T3 Code server to every connected client, save the file as 
 
 ## Notes
 
-- Tested on T3 Code Nightly `0.1.14-nightly.20261203.5664`.
+- Tested on T3 Code Nightly `0.1.16-nightly.20261208.5941`.
 - T3 Code has no stable hooks for most of what this theme changes, so the theme relies on the app's internal markup. An update can break part of it. If something looks off, open an issue.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
 
