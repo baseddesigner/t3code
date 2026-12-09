@@ -8,13 +8,14 @@ The theme keeps the stock colors and reworks the sidebar. Pinned threads become 
 
 ## Start here
 
-Five things to do first. Each has its own section below.
+Six things to do first. Each has its own section below.
 
 1. **[Install the theme](#install).** One file, imported in Settings → Appearance.
 2. **[Pin the threads you keep coming back to](#pin-your-long-running-threads).** They become tiles with a status dot.
 3. **[Turn on Thread groups](#group-related-threads).** It is a Labs feature and off by default.
 4. **[Turn on the agent's task list](#see-what-the-agent-is-working-on).** It needs one setting in T3 Code and, for Claude, one in Claude Code.
 5. **[Tell your agents to leave pinned threads alone](#keep-agents-from-unpinning-your-threads).** Settling a thread removes its pin.
+6. **[Compact idle threads before you come back](#compact-idle-threads-before-you-come-back).** The setting is per machine, so set it on every server you use.
 
 ## Pin your long-running threads
 
@@ -105,6 +106,16 @@ unless the thread is pinned. A pin is the owner's, and settling removes it.
 ```
 
 Agents can check this themselves: reading a thread through T3 Code's tools shows whether it is pinned.
+
+## Compact idle threads before you come back
+
+A long Claude thread has to be compacted at some point. By default that can happen when you return to it, so you type a message and then wait for the compaction before the agent starts.
+
+T3 Code can do it while you are away instead. In Settings, set **Compact idle threads** to compact just before the prompt cache expires. It applies to idle Claude threads over 200,000 tokens, and the choices are after you return, just before the cache expires, or never.
+
+- **It is set per machine.** A thread follows the setting of the server it runs on, not the one on your laptop. If you also run threads on a remote server, open Settings with that environment selected and set it there too. This is the usual reason a thread still compacts on return.
+- **It trades usage for waiting.** Every idle thread over the threshold gets compacted, including ones you never reopen. Each compaction is cheaper than one on return, because the cache is still warm.
+- **Providers can override it.** Each Claude provider has its own override, so check there if one account behaves differently.
 
 ## Quieter notifications
 
