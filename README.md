@@ -1,48 +1,93 @@
 # T3 Code Arc
 
-A theme for [T3 Code](https://github.com/pingdotgg/t3code), and a guide to the setup around it: the settings, switches and habits that aren't obvious when you first try T3 Code with many agent threads at once.
+A sidebar theme for [T3 Code](https://github.com/pingdotgg/t3code), plus the settings we changed from the defaults to run many agent threads at once.
 
-The theme keeps the stock colors and reworks the sidebar. Pinned threads become a grid of small tiles, and a thread's state is a dot instead of a word. It is one JSON file, with no fork, built only on T3 Code's theme system.
+- **[Setup tips](#setup-tips)** work with any theme.
+- **[What the theme changes](#what-the-theme-changes)** is the look: one JSON file, stock colors, no fork.
 
 <img src="media/sidebar.png" alt="Sidebar with a grid of pinned tiles above three finished threads. Text is pixelated." width="334">
 
-## Start here
+## Install
 
-Six things to do first. Each has its own section below.
+1. Download [`t3-arcnet.json`](https://raw.githubusercontent.com/baseddesigner/t3code/main/t3-arcnet.json).
+2. Open **Settings → Appearance**, choose **Create theme**, and import the file.
+3. Pick **T3 Code Arc**.
 
-1. **[Install the theme](#install).** One file, imported in Settings → Appearance.
-2. **[Pin the threads you keep coming back to](#pin-your-long-running-threads).** They become tiles with a status dot.
-3. **[Turn on Thread groups](#group-related-threads).** It is a Labs feature and off by default.
-4. **[Turn on the agent's task list](#see-what-the-agent-is-working-on).** It needs one setting in T3 Code and, for Claude, one in Claude Code.
-5. **[Tell your agents to leave pinned threads alone](#keep-agents-from-unpinning-your-threads).** Settling a thread removes its pin.
-6. **[Compact idle threads before you come back](#compact-idle-threads-before-you-come-back).** The setting is per machine, so set it on every server you use.
+On a server that several devices connect to, save the file as `~/.t3/userdata/themes/t3-arcnet.json` and run `t3 theme set t3-arcnet`.
 
-## Pin your long-running threads
+## Setup tips
 
-Pinned threads sit in a three-column grid at the top of the sidebar, so twenty of them take the space of four normal rows.
+Everything here is off by default. Server settings are per machine, so repeat them on each server you run threads on.
 
-- **Tiles.** Each tile shows its project icon, the thread title as a tiny tag along the bottom, and the current provider (Claude, Codex, Antigravity…) as a small grey icon in the bottom-right corner. On hover, the icon uses its account's color. With one or two pins, the tiles widen to fill the row.
-- **Status dot.** The top-right corner of a tile shows what its thread is doing:
+### 1. Pin the threads you keep coming back to
 
-  | Dot | Means |
-  | --- | --- |
-  | Blue, fading in and out | Working |
-  | Green | Done |
-  | Amber with a pulsing ring | Waiting for your approval |
-  | Indigo with a pulsing ring | Waiting for your answer to a question |
-  | Grey, fading in and out | Waiting on another thread or background work |
-  | Grey, pulsing | Terminal process running |
+Pinned threads stay at the top of the sidebar. With the theme they become small tiles, so twenty take the space of four rows.
 
-- **Order.** Tiles follow T3 Code's own pin order, so a new pin goes first. While you drag a thread, the tiles unfold into compact rows so you can see where it will land, then fold back into the grid.
+### 2. Group related threads
 
-## Read a thread's state at a glance
+**Settings → Labs → Thread groups.** Then right-click a thread and choose **Group**, or ask an agent to group threads for you.
 
-The rows under the tiles use the same dots, so you can scan the sidebar without reading labels.
+### 3. Show the agent's task list
 
-- A blue dot field replaces the spinner and the "Working" label. An orbiting 3×3 ring replaces "Waiting"; the timer stays.
-- The provider icon uses its account's color instead of showing the initials badge. Accounts without a color keep the badge. This matters once you run more than one account of the same provider: the color tells you which account a thread is spending from.
-- Only the current provider's icon is shown, not earlier providers the thread handed off from.
-- Threads with no project get a dot "T" as their icon: grey when idle, the blue dot field while working, green when done.
+1. Open Thread details with <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd>.
+2. **Settings → Appearance → Thread details**: tick **Agent tasks**. Usage limits and Context window are in the same menu.
+3. Claude only keeps a task list with this in Claude Code's `settings.json`, once per account. Codex needs nothing.
+
+   ```json
+   { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
+   ```
+
+### 4. Compact idle threads before you return
+
+**Settings → Providers → Compact idle threads**: choose before the cache expires. Otherwise a long Claude thread compacts after you send a message, and you wait.
+
+It compacts every idle thread over 200,000 tokens, including ones you never reopen. Each compaction is cheaper than one on return.
+
+### 5. Keep working through usage limits
+
+- **Settings → Threads → Resume after usage limits**: threads continue on their own when the limit resets.
+- **Settings → Threads → Fallback model**: new threads use it when the default model's provider is out of usage.
+- **Settings → Providers**: add a second account of the same provider. Give each account a color, and the theme shows it on the provider icon.
+
+### 6. Tell agents to leave pinned threads alone
+
+An agent that settles its own thread also removes its pin. Add this to `AGENTS.md` or `CLAUDE.md`:
+
+```
+A scheduled or automated run with nothing for the owner settles its own thread,
+unless the thread is pinned. A pin is the owner's, and settling removes it.
+```
+
+### 7. Other switches we keep on
+
+| Setting | What it does |
+| --- | --- |
+| General → In-app notifications | Shows a notice inside the app when a thread finishes or needs you |
+| Labs → Linked environments | Lets agents on one machine work on another |
+| Labs → MCP gateway | T3 Code signs in to HTTP MCP servers once, for all agents |
+| Labs → Suggest next prompt | Predicts your next message; <kbd>Tab</kbd> accepts it. Each one is an extra request on your plan |
+| Devices → Agents can use devices | Agents can drive iOS and Android simulators |
+
+## What the theme changes
+
+### Pinned tiles
+
+A three-column grid. Each tile has the project icon, the title as a small tag, the provider icon, and a status dot:
+
+| Dot | Means |
+| --- | --- |
+| Blue, fading | Working |
+| Green | Done |
+| Amber, pulsing ring | Waiting for your approval |
+| Indigo, pulsing ring | Waiting for your answer |
+| Grey, fading | Waiting on another thread or background work |
+| Grey, pulsing | Terminal process running |
+
+### Thread rows
+
+- A blue dot field replaces the spinner and "Working". An orbiting ring replaces "Waiting".
+- The provider icon uses its account's color, and only the current provider is shown.
+- Threads with no project get a dot "T" icon.
 
 <table>
 <tr>
@@ -59,93 +104,37 @@ The rows under the tiles use the same dots, so you can scan the sidebar without 
 </tr>
 </table>
 
-Each card shows the theme's own animation. Text is pixelated.
+### Groups
 
-## Group related threads
-
-T3 Code can put threads under a shared heading, for example a lead thread with the threads it works with. The feature is called **Thread groups** and it is off by default.
-
-- **Turn it on:** Settings → Labs → Thread groups, on each machine.
-- **Make a group:** right-click a thread in the sidebar and choose **Group**, or ask an agent to group threads for you. Agents have a tool for it.
-
-With the theme, a group's heading is a small grey label, like the pinned header, and its threads are plain rows under it. A pinned thread in a group shows as a row under its group, not as a tile. T3 Code puts pinned groups right below the tiles.
-
-A grouped row keeps only the current provider's icon on the right. A green dot at the top-left of the title means done, and a grey dot fading in and out means waiting. While working, a short blue dot field sits left of the provider icon.
+Group headings are small grey labels. A grouped row shows a green dot by its title when done, a grey fading dot when waiting, and a short blue dot field while working.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="media/states/groups-dark.svg"><img src="media/states/groups-light.svg" width="300" alt="Three pinned tiles, then a group heading with a count of 3 and three thread rows under it: the open one, grey, with a green done dot by its title; one with a short blue dot field by its provider icon; one with a grey fading dot by its title. Text is pixelated."></picture>
 
-## See what the agent is working on
+### Task list
 
-Agents can keep a task list while they work, and T3 Code can show it in two places: inside the chat, and in the Thread details panel. Neither is fully on by default.
-
-1. **Open Thread details.** Press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> in a thread, or use the first button at the top right of the thread.
-2. **Add the task list to it.** Settings → Appearance → Thread details, then tick **Agent tasks**. The same menu has Usage limits and Context window, which are also off by default.
-3. **Give Claude its task tools.** When T3 Code runs Claude Code, Claude gets no task tools unless `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` is set, so there is no list to show. Put it in the `env` block of Claude Code's `settings.json`, once per Claude account:
-
-   ```json
-   { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
-   ```
-
-   Codex needs nothing; its plan steps fill the same list.
-
-Agents decide for themselves when a task list is worth keeping, usually on work with three or more steps, so short threads show none.
-
-With the theme, the list looks the same in both places: an outlined box, with a filled circle and check for done, a ring with an arc for in progress, and a dashed circle for waiting. In Thread details the arc spins and the task in progress is brighter. The chat prints its list as plain text, so there the marks come from a tiny font built into the theme (`tools/task-dots-font.py`): the arc stays still and the mark colors don't follow light and dark mode.
+An outlined box in both Thread details and the chat: a filled check for done, a ring with an arc for in progress, a dashed circle for waiting.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="media/states/tasks-dark.svg"><img src="media/states/tasks-light.svg" width="300" alt="An outlined box with three tasks: a filled circle with a check, a ring with a spinning arc, and a dashed circle. Text is pixelated."></picture>
 
-## Keep agents from unpinning your threads
+### Notifications
 
-A scheduled or automated thread can settle itself when it has nothing for you, which keeps the sidebar clean. But settling a thread also removes its pin, so a pinned thread that runs on a schedule quietly drops out of your tiles.
+- They sit at the top of the window and are only as wide as their content.
+- A status dot replaces the type icon.
+- Thread notifications show only the thread's name, with an arrow to open it.
 
-T3 Code's own auto-settle already skips pinned threads. An agent that settles its own thread does not. Add a rule to the instructions your agents read (`AGENTS.md`, `CLAUDE.md`):
+### Smaller fixes
 
-```
-A scheduled or automated run with nothing for the owner settles its own thread,
-unless the thread is pinned. A pin is the owner's, and settling removes it.
-```
-
-Agents can check this themselves: reading a thread through T3 Code's tools shows whether it is pinned.
-
-## Compact idle threads before you come back
-
-A long Claude thread has to be compacted at some point. By default that can happen when you return to it, so you type a message and then wait for the compaction before the agent starts.
-
-T3 Code can do it while you are away instead. In Settings, set **Compact idle threads** to compact just before the prompt cache expires. It applies to idle Claude threads over 200,000 tokens, and the choices are after you return, just before the cache expires, or never.
-
-- **It is set per machine.** A thread follows the setting of the server it runs on, not the one on your laptop. If you also run threads on a remote server, open Settings with that environment selected and set it there too. This is the usual reason a thread still compacts on return.
-- **It trades usage for waiting.** Every idle thread over the threshold gets compacted, including ones you never reopen. Each compaction is cheaper than one on return, because the cache is still warm.
-- **Providers can override it.** Each Claude provider has its own override, so check there if one account behaves differently.
-
-## Quieter notifications
-
-- Notifications sit at the top of the window, left of the panel buttons, and are only as wide as their content.
-- A status dot replaces the type icon: green for success, red for an error, blue for info or loading, and amber with a pulsing ring for a warning.
-- Thread notifications ("Thread completed", "Approval needed"…) show only the thread's name, with a small arrow button to open it.
-- New notifications fade and drop in. Notifications that time out stay about 3 seconds longer before fading out; closing one yourself is instant. The close button appears only on hover.
-
-## Smaller fixes
-
-- The Snooze, Settle and Wake buttons have a visible surface and no tooltips.
-- Usage rows are tinted instead of showing a bar, and the usage tooltip's reset line is shorter.
-- The composer's stop button uses the text color instead of red.
-- "MCP server needs a sign-in" notices are hidden in chats. Sign in from `/mcp` or claude.ai instead.
-
-Both light and dark mode use T3 Code's stock colors.
-
-## Install
-
-1. Download [`t3-arcnet.json`](https://raw.githubusercontent.com/baseddesigner/t3code/main/t3-arcnet.json).
-2. In T3 Code, open **Settings → Appearance**, choose **Create theme**, and import the file.
-3. Pick **T3 Code Arc**.
-
-If you run a T3 Code server that several devices connect to, publish the theme once for all of them: save the file as `~/.t3/userdata/themes/t3-arcnet.json` on the server and run `t3 theme set t3-arcnet`.
+- Snooze, Settle and Wake buttons have a visible surface.
+- Usage rows are tinted instead of showing a bar.
+- The stop button uses the text color instead of red.
+- "MCP server needs a sign-in" notices are hidden in chats.
 
 ## Notes
 
 - Tested on T3 Code Nightly `0.1.16-nightly.20261208.5941`.
-- T3 Code has no stable hooks for most of what this theme changes, so the theme relies on the app's internal markup. An update can break part of it. If something looks off, open an issue.
+- The theme relies on the app's internal markup, so an update can break part of it. Open an issue if something looks off.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
+- Text in the images is pixelated.
 
 ## License
 
