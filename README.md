@@ -3,6 +3,7 @@
 A sidebar theme for [T3 Code](https://github.com/pingdotgg/t3code), plus the settings we changed from the defaults to run many agent threads at once.
 
 - **[Setup tips](#setup-tips)** work with any theme.
+- **[How we run projects on it](#how-we-run-projects-on-it)** is the habits around it: standing threads, schedules and rules for agents.
 - **[What the theme changes](#what-the-theme-changes)** is the look: one JSON file, stock colors, no fork.
 
 <img src="media/sidebar.png" alt="Sidebar with a grid of pinned tiles above three finished threads. Text is pixelated." width="334">
@@ -47,7 +48,7 @@ It applies to every idle thread over 200,000 tokens, including ones you never re
 
 - **Settings → Threads → Resume after usage limits**: threads continue on their own when the limit resets.
 - **Settings → Threads → Fallback model**: new threads use it when the default model's provider is out of usage.
-- **Settings → Providers**: add a second account of the same provider. The theme shows each account's color on its icon.
+- **Settings → Providers**: add a second account of the same provider.
 
 ### 6. Tell agents to leave pinned threads alone
 
@@ -67,6 +68,21 @@ unless the thread is pinned. A pin is the owner's, and settling removes it.
 | Labs → MCP gateway | T3 Code signs in to HTTP MCP servers once, for all agents |
 | Labs → Suggest next prompt | Predicts your next message; <kbd>Tab</kbd> accepts it. Costs an extra request each time |
 | Devices → Agents can use devices | Agents can drive iOS and Android simulators |
+
+## How we run projects on it
+
+None of this shows in the sidebar, but it is what makes many threads manageable.
+
+1. **Give standing threads one job each.** We call them desks: one thread per area (SEO, content, infrastructure), each with one focus, one number it watches and one log file in the repo. A lead thread reads the desks and talks to you.
+2. **Put each lead and its desks in a group, and pin the lead.** That is what the groups and tiles above are for.
+3. **Wake desks on a schedule.** **Settings → Scheduled tasks**: a daily or weekly run per desk. A run with nothing for you settles itself ([tip 6](#6-tell-agents-to-leave-pinned-threads-alone)).
+4. **Let threads ask each other.** Agents can message another thread, so a product thread asks the infrastructure thread for an install instead of doing it.
+5. **Keep one rules file.** `CLAUDE.md` holds a single line, `@AGENTS.md`, so Claude and Codex read the same rules.
+6. **Write rules for a shared checkout.** Many threads commit to the same folder, so ours say: commit only your own paths, never `git add .`, and leave other sessions' changes alone.
+7. **Tell agents to finish.** Our rule: a reply never ends on a check the agent could run itself, only on what needs someone else.
+8. **Give an MCP server only to the project that needs it.** Project settings can override the machine's MCP list.
+9. **Name and color each account.** **Settings → Providers**, so you can see which account a thread spends from.
+10. **Set your own snooze times.** **Settings → Threads → Snooze options**.
 
 ## What the theme changes
 
