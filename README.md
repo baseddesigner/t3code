@@ -32,7 +32,9 @@ One JSON file, no fork. Built only on T3 Code's theme system.
 
 With T3 Code's **Thread groups** turned on in Labs, a group's heading is a small grey label, like the pinned header, and its threads are plain rows under it. A pinned thread in a group shows as a row under its group, not as a tile. T3 Code puts pinned groups right below the tiles.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="media/states/groups-dark.svg"><img src="media/states/groups-light.svg" width="300" alt="Three pinned tiles, then a group heading with a chevron, the group icon and a count of 2, and two thread rows under it; the open thread's row is grey. Text is pixelated."></picture>
+A grouped row keeps only the current provider's icon on the right, like a thread card. A green dot at the top-left of the title means done, and a grey dot fading in and out means waiting. While working, a short blue dot field sits left of the provider icon.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="media/states/groups-dark.svg"><img src="media/states/groups-light.svg" width="300" alt="Three pinned tiles, then a group heading with a count of 3 and three thread rows under it: the open one, grey, with a green done dot by its title; one with a short blue dot field by its provider icon; one with a grey fading dot by its title. Text is pixelated."></picture>
 
 ## Notifications
 

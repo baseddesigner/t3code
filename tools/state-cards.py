@@ -128,8 +128,9 @@ def tiles(t):
     return card(W, H, "".join(b), t)
 
 def groups(t):
-    """Pinned tiles, then a group heading and its threads as plain rows, the selected one grey."""
-    W, H, PAD = 300, 186, 22
+    """Pinned tiles, then a group heading and its threads as plain rows: done is a green dot at the title's
+    top-left, waiting a grey fading dot there, working half the dot field left of the provider icon."""
+    W, H, PAD = 300, 220, 22
     TW, TH, GAP = 80, 50, 7
     b = []
     for i in range(3):
@@ -146,16 +147,27 @@ def groups(t):
              f'stroke-linecap="round" stroke-linejoin="round" opacity=".8"><path d="M21 12h-8"/><path d="M21 6H8"/>'
              f'<path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/></g>')
     b.append(pixels(PAD + 33, hy - 3, [4], t, block=3, rows=2, seed=30))
-    b.append(text(W - PAD - 4, hy + 4, "2", m, 11, 500, "end"))
+    b.append(text(W - PAD - 4, hy + 4, "3", m, 11, 500, "end"))
     lx, rx0, RH = PAD + 4, PAD + 16, 30
-    for j in range(2):
+    states = [("done", [5, 4]), ("working", [6]), ("waiting", [4, 5])]
+    b.append(f'<defs><clipPath id="half"><rect width="25" height="10"/></clipPath></defs>')
+    for j, (state, words) in enumerate(states):
         ry = hy + 14 + j * (RH + 4)
         mid = ry + RH / 2
         top = hy + 10 if j == 0 else ry - 4 - RH / 2
         b.append(f'<path d="M{lx} {top}V{mid - 6}q0 6 6 6h4" fill="none" stroke="{t["border"]}" stroke-width="1.5" stroke-linecap="round"/>')
         if j == 0:
             b.append(f'<rect x="{rx0}" y="{ry}" width="{W - PAD - rx0}" height="{RH}" rx="8" fill="#7f7f7f" fill-opacity=".16"/>')
-        b.append(pixels(rx0 + 12, mid - 4, [5, 4] if j == 0 else [6], t, block=4, rows=2, seed=40 + j))
+        tx = rx0 + 12
+        b.append(pixels(tx, mid - 4, words, t, block=4, rows=2, seed=40 + j))
+        if state == "done":
+            b.append(f'<circle cx="{tx - 4}" cy="{mid - 7}" r="3" fill="{t["success"]}"/>')
+        elif state == "waiting":
+            b.append(g(tx - 7, mid - 10, FADE, t["muted"]))
+        px = W - PAD - 10 - 13
+        b.append(provider(px, mid - 6.5, t["muted"], 13))
+        if state == "working":
+            b.append(f'<g transform="translate({px - 6 - 25} {mid - 5})" fill="{t["info"]}" clip-path="url(#half)">{FIELD}</g>')
     return card(W, H, "".join(b), t)
 
 out = os.path.join(repo, "media", "states")
