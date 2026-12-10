@@ -83,6 +83,12 @@ None of this shows in the sidebar, but it is what makes many threads manageable.
 8. **Give an MCP server only to the project that needs it.** Project settings can override the machine's MCP list.
 9. **Name and color each account.** **Settings → Providers**, so you can see which account a thread spends from.
 10. **Set your own snooze times.** **Settings → Threads → Snooze options**.
+11. **Balance accounts with a script.** T3 Code won't move a thread to another account by itself. Ours runs on a timer and uses no tokens to check:
+    - It reads each Claude account's remaining usage every 15 minutes.
+    - Once an hour, an idle thread on an account with under 30% of its week left moves to one with at least 40% more.
+    - Under 10%, running threads move too: interrupt, compact, switch account, then "continue".
+    - A signed-out account gets a thread that asks you for the sign-in code.
+    - One full-access worker thread does the moves with T3 Code's own tools, since the `t3` command can't switch a thread's account.
 
 ## What the theme changes
 
