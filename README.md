@@ -147,7 +147,7 @@ Small pills at the top of the window, with a status dot. Thread notifications sh
 - Snooze, Settle and Wake buttons have a visible surface.
 - Usage rows are tinted instead of showing a bar.
 - The stop button uses the text color instead of red.
-- "MCP server needs a sign-in" notices are hidden in chats.
+- "MCP server needs a sign-in" notices are dimmed in chats, and hidden when they offer no way to turn the server off.
 
 ## Notes
 
