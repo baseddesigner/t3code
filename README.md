@@ -1,10 +1,8 @@
 # T3 Code Arc
 
-A sidebar theme for [T3 Code](https://github.com/pingdotgg/t3code), plus the settings we changed from the defaults to run many agent threads at once.
+A sidebar theme for [T3 Code](https://github.com/pingdotgg/t3code). One JSON file, stock colors, no fork.
 
-- **[Setup tips](#setup-tips)** work with any theme.
-- **[How we run projects on it](#how-we-run-projects-on-it)** is the habits around it: standing threads, schedules and rules for agents.
-- **[What the theme changes](#what-the-theme-changes)** is the look: one JSON file, stock colors, no fork.
+[Install](#install) · [Setup tips](#setup-tips) · [How we run projects](#how-we-run-projects-on-it) · [What the theme changes](#what-the-theme-changes)
 
 <img src="media/sidebar.png" alt="Sidebar with a grid of pinned tiles above three finished threads. Text is pixelated." width="334">
 
@@ -18,83 +16,95 @@ On a server that several devices connect to, save the file as `~/.t3/userdata/th
 
 ## Setup tips
 
-All of this is off by default. Settings are per machine, so repeat them on each server.
+These are our preferences. They work with any theme.
 
 ### 1. Pin the threads you keep coming back to
 
-With the theme they become small tiles: twenty take the space of four rows.
+Settling a thread removes its pin. We add this rule to `AGENTS.md`.
+
+```text
+After an automated run, settle your thread only if it’s unpinned and needs no reply.
+```
 
 ### 2. Group related threads
 
-**Settings → Labs → Thread groups.** Then right-click a thread and choose **Group**, or ask an agent to group threads for you.
+Enable **Settings → Labs → Thread groups**, then right-click a thread and choose **Group**. Turn on **Thread pop-out windows** in Labs to open two threads side by side.
 
-### 3. Show the agent's task list
+### 3. See where the tokens go
 
-1. Open Thread details with <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd>.
-2. **Settings → Appearance → Thread details**: tick **Agent tasks**. Usage limits and Context window are in the same menu.
-3. Claude only keeps a task list with this in Claude Code's `settings.json`, once per account. Codex needs nothing.
+Open **Settings → Appearance → Thread details**. On Mac, <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> toggles the panel.
 
-   ```json
-   { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
-   ```
+- Enable **Context window** for input, cached input and output tokens when available.
+- Enable **Usage limits** for the account’s remaining allowance.
+- Hide **Agent tasks** if old checklists linger. You’ll still see tasks in chat.
 
 ### 4. Compact idle threads before you return
 
-**Settings → Providers → Compact idle threads**: choose before the cache expires. Otherwise a long Claude thread compacts after you send a message, and you wait.
+Choose the environment that runs the thread. We use two independent settings.
 
-It applies to every idle thread over 200,000 tokens, including ones you never reopen.
+- **While idle** — Under **Providers → Advanced → Compact idle threads**, choose **Before the cache expires (beta)**. Claude can compact threads over 200,000 tokens even if you never reopen them. That counts toward usage.
+- **While working** — Enable **Labs → Background compaction** on one server first. Codex requires remote compaction v2. Claude prepares a summary on a copy and can switch between turns.
+
+Compare similar days before and after. Track compaction time, failures and uncached input separately.
 
 ### 5. Keep working through usage limits
 
-- **Settings → Threads → Resume after usage limits**: threads continue on their own when the limit resets.
-- **Settings → Threads → Fallback model**: new threads use it when the default model's provider is out of usage.
-- **Settings → Providers**: add a second account of the same provider.
+Under **Settings → Threads**, enable **Resume after usage limits** and pick a **Fallback model** for new threads. Add a second account under **Providers** and give each account a distinct color.
 
-### 6. Tell agents to leave pinned threads alone
+### 6. Other settings we use
 
-An agent that settles its own thread also removes its pin. Add this to `AGENTS.md` or `CLAUDE.md`:
-
-```
-A scheduled or automated run with nothing for the owner settles its own thread,
-unless the thread is pinned. A pin is the owner's, and settling removes it.
-```
-
-### 7. Other switches we keep on
-
-| Setting | What it does |
+| In Settings | Our choice |
 | --- | --- |
-| General → In-app notifications | Notices inside the app when a thread finishes or needs you |
-| Labs → Linked environments | Lets agents on one machine work on another |
-| Labs → MCP gateway | T3 Code signs in to HTTP MCP servers once, for all agents |
-| Labs → Suggest next prompt | Predicts your next message; <kbd>Tab</kbd> accepts it. Costs an extra request each time |
-| Devices → Agents can use devices | Agents can drive iOS and Android simulators |
+| Chat → Resize image attachments | Off for tall screenshots. Original dimensions up to 10 MB per image. |
+| General → In-app notifications | On for finished threads and requests for input. |
+| Threads → Suggest next prompt | Accept with <kbd>Tab</kbd>. Suggestions cost extra requests. |
+| Threads → Snooze options | Add times that fit your day. |
+| Labs → MCP gateway | Share T3-managed HTTP sign-ins across agents. |
+| Devices → Agents can use devices | Let agents test on simulators and emulators. |
 
 ## How we run projects on it
 
-None of this shows in the sidebar, but it is what makes many threads manageable.
+### Give each thread one job
 
-1. **Give standing threads one job each.** We call them desks: one thread per area (SEO, content, infrastructure), each with one focus, one number it watches and one log file in the repo. A lead thread reads the desks and talks to you.
-2. **Put each lead and its desks in a group, and pin the lead.** That is what the groups and tiles above are for.
-3. **Wake desks on a schedule.** **Settings → Scheduled tasks**: a daily or weekly run per desk. A run with nothing for you settles itself ([tip 6](#6-tell-agents-to-leave-pinned-threads-alone)).
-4. **Let threads ask each other.** Agents can message another thread, so a product thread asks the infrastructure thread for an install instead of doing it.
-5. **Keep one rules file.** `CLAUDE.md` holds a single line, `@AGENTS.md`, so Claude and Codex read the same rules.
-6. **Write rules for a shared checkout.** Many threads commit to the same folder, so ours say: commit only your own paths, never `git add .`, and leave other sessions' changes alone.
-7. **Tell agents to finish.** Our rule: a reply never ends on a check the agent could run itself, only on what needs someone else.
-8. **Give an MCP server only to the project that needs it.** Project settings can override the machine's MCP list.
-9. **Name and color each account.** **Settings → Providers**, so you can see which account a thread spends from.
-10. **Set your own snooze times.** **Settings → Threads → Snooze options**.
-11. **Balance accounts with a script.** T3 Code won't move a thread to another account by itself. Ours runs on a timer and uses no tokens to check:
-    - It reads each Claude account's remaining usage every 15 minutes.
-    - Once an hour, an idle thread on an account with under 30% of its week left moves to one with at least 40% more.
-    - Under 10%, running threads move too: interrupt, compact, switch account, then "continue".
-    - A signed-out account gets a thread that asks you for the sign-in code.
-    - One full-access worker thread does the moves with T3 Code's own tools, since the `t3` command can't switch a thread's account.
+1. Keep a standing thread for each area, such as SEO or infrastructure. Give it one number to watch and a log in the repo. Group these threads under a pinned lead.
+2. Route work to the thread that owns it. Delegate independent reviews in parallel. For cross-machine builds, link environments in Settings and give each agent a separate Git worktree.
+3. Put shared rules in `AGENTS.md` and reference it with `@AGENTS.md` in `CLAUDE.md`. Commit only your own paths, leave other edits alone and run every check you can before handing back.
+4. Enable MCP servers only in projects that use them.
+
+### Choose the model that will actually run
+
+Check the destination in **Settings → Scheduled tasks**. Even a fresh session uses the destination thread’s current model. Give automation its own thread to keep manual replies on a different model.
+
+We use Sonnet for routine reads and batch work, Haiku for simple lookups and Opus for difficult reviews. Set the child’s model explicitly so it doesn’t inherit Fable from a lead.
+
+### Skip clean checks
+
+Edit a scheduled task and fill in **Gate script**. Exit 0 starts the agent. A nonzero exit skips it.
+
+Replace `./check` with your shell command and `OK` with its exact success message.
+
+```sh
+result=$(./check 2>&1) || exit 0
+[ "$result" != "OK" ]
+```
+
+Only a successful match skips the run. Findings and command errors wake the agent. Keep the check under the 60-second timeout.
+
+### Balance Claude accounts
+
+Our private script runs every 15 minutes. You can use the same rules without installing the theme.
+
+1. Check remaining usage. For routine moves, wait until the thread is idle and its prompt cache expires.
+2. Below 30% weekly allowance remaining, look for an account with at least **40 percentage points** more. Below 10%, or when signed out, skip the cache wait.
+3. Switch idle threads with `t3 thread configure`, preserving the model and options. A worker handles interruptions, fallback and continuation.
+4. Verify the account and model with `t3 thread configure --json <thread-id>` before starting a three-hour cooldown. Recheck blocked moves in 15 minutes.
+5. Rank recurring jobs by uncached input and review the biggest ones first.
 
 ## What the theme changes
 
 ### Pinned tiles
 
-A three-column grid. Each tile has the project icon, the title, the provider icon and a status dot:
+Pinned threads form a three-column grid above pinned groups. Each tile shows the project, title, provider and status.
 
 | Dot | Means |
 | --- | --- |
@@ -134,7 +144,18 @@ Headings are small grey labels. A row shows a green dot when done, a grey fading
 
 ### Task list
 
-An outlined box in Thread details and in the chat, with a filled check, a ring with an arc, or a dashed circle.
+In chat and the optional **Agent tasks** panel, a check means done, a spinning arc means working and a dashed ring means pending.
+
+<details>
+<summary>Enable task tools in Claude Code</summary>
+
+For each Claude account, merge this into its `settings.json`. Codex needs no extra setup.
+
+```json
+{ "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
+```
+
+</details>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="media/states/tasks-dark.svg"><img src="media/states/tasks-light.svg" width="300" alt="An outlined box with three tasks: a filled circle with a check, a ring with a spinning arc, and a dashed circle. Text is pixelated."></picture>
 
@@ -151,7 +172,7 @@ Small pills at the top of the window, with a status dot. Thread notifications sh
 
 ## Notes
 
-- Tested on T3 Code Nightly `0.1.16-nightly.20261208.5941`.
+- Setup tips checked on [Nightly 6171](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261213.6171). Theme visuals tested on Nightly 5941.
 - The theme relies on the app's internal markup, so an update can break part of it.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
 - Text in the images is pixelated.
