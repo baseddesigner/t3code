@@ -111,7 +111,7 @@ Pinned threads form a three-column grid above pinned groups. Each tile shows the
 | Blue, fading | Working |
 | Green | Done |
 | Amber, pulsing ring | Waiting for your approval |
-| Indigo, pulsing ring | Waiting for your answer |
+| Indigo, pulsing ring | Waiting for your answer or action |
 | Grey, fading | Waiting on another thread or background work |
 | Grey, pulsing | Terminal process running |
 
@@ -166,13 +166,13 @@ Small pills at the top of the window, with a status dot. Thread notifications sh
 ### Smaller fixes
 
 - Snooze, Settle and Wake buttons have a visible surface.
-- Usage rows are tinted instead of showing a bar.
+- Usage limits show a subtle tint. Hover for reset details or click to open Usage.
 - The stop button uses the text color instead of red.
 - "MCP server needs a sign-in" notices are dimmed in chats, and hidden when they offer no way to turn the server off.
 
 ## Notes
 
-- Setup tips checked on [Nightly 6171](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261213.6171). Theme visuals tested on Nightly 5941.
+- Setup tips checked on [Nightly 6171](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261213.6171). Sidebar statuses and usage limits tested in light and dark Chromium fixtures using [Nightly 6235](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6235) styles.
 - The theme relies on the app's internal markup, so an update can break part of it.
 - Unofficial. Not affiliated with T3 Code or Ping Labs.
 - Text in the images is pixelated.
