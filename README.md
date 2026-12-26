@@ -56,6 +56,8 @@ Under **Settings → Threads**, enable **Resume after usage limits** and pick a 
 | In Settings | Our choice |
 | --- | --- |
 | Chat → Resize image attachments | Off for tall screenshots. Original dimensions up to 10 MB per image. |
+| General → Thread notifications | **Sound only**. You hear a thread without a desktop banner. |
+| General → Only when a thread needs you | On. Plays for approvals, questions and failures. Finished turns stay quiet, even when a reply ends with a question in plain text. |
 | General → In-app notifications | On for finished threads and requests for input. |
 | Threads → Suggest next prompt | Accept with <kbd>Tab</kbd>. Suggestions cost extra requests. |
 | Threads → Snooze options | Add times that fit your day. |
