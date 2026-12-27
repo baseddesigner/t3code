@@ -73,6 +73,32 @@ Under **Settings → Threads**, enable **Resume after usage limits** and pick a 
 3. Put shared rules in `AGENTS.md` and reference it with `@AGENTS.md` in `CLAUDE.md`. Commit only your own paths, leave other edits alone and run every check you can before handing back.
 4. Enable MCP servers only in projects that use them.
 
+### Check changes before they ship
+
+1. For anything that moves, record the problem before changing code. After the fix, repeat the same steps and compare the two clips.
+2. For a change in how something looks, take a before and after picture.
+3. Have a model from another provider review bigger changes. Fix what it finds, then ask it to read the new version.
+4. Say what you didn't check, such as Safari or a real phone.
+
+We keep a rule like this in `AGENTS.md`.
+
+```text
+Before changing something that moves, record the problem. After the fix, repeat the same steps
+and put both clips side by side. Show the clip in your reply and attach it to the pull request.
+In public repos, record public pages only.
+```
+
+### Attach video to pull requests
+
+Join the two clips, then attach the result. This needs [FFmpeg](https://ffmpeg.org), clips of the same height and [GitHub CLI](https://cli.github.com) 2.99 or newer.
+
+```sh
+ffmpeg -i before.mp4 -i after.mp4 -filter_complex hstack before-after.mp4
+gh pr edit 123 --attach before-after.mp4
+```
+
+The video plays at the end of the description. Above it, we write what was wrong, what changes for people, the proof, the risk, how to undo it and what wasn't checked.
+
 ### Choose the model that will actually run
 
 Check the destination in **Settings → Scheduled tasks**. Even a fresh session uses the destination thread’s current model. Give automation its own thread to keep manual replies on a different model.
